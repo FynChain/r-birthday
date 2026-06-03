@@ -1,0 +1,1118 @@
+/* ============================================
+   UNIFIED SPA — app.css
+   7-Page Interactive Web App
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ---- Reset & Base ---- */
+*, *::after, *::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #000;
+  /* Override flowers main.css body styles */
+  display: block !important;
+  align-items: initial !important;
+  justify-content: initial !important;
+  min-height: 100vh;
+  perspective: none !important;
+}
+
+/* ============================================
+   PAGE SYSTEM
+   ============================================ */
+#app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.page {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  overflow: hidden;
+}
+
+.page.active {
+  display: block !important;
+}
+
+/* Slide-up entry animation */
+.page.slide-up-enter {
+  display: block;
+  animation: slideUpIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  z-index: 50;
+}
+
+/* Slide-down entry (for going back) */
+.page.slide-down-enter {
+  display: block;
+  animation: slideDownIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  z-index: 50;
+}
+
+/* Exit animations */
+.page.slide-up-exit {
+  display: block;
+  animation: slideUpOut 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.page.slide-down-exit {
+  display: block;
+  animation: slideDownOut 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUpIn {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slideUpOut {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-100%); }
+}
+
+@keyframes slideDownIn {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slideDownOut {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+
+/* ============================================
+   NAVIGATION BUTTONS (Matching Ucapan Design)
+   ============================================ */
+.nav-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 32px 48px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.nav-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-inner {
+  max-width: 768px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: rgba(255, 255, 255, 0.9);
+  color: #881337;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  pointer-events: auto;
+}
+
+.nav-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.nav-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.nav-btn:disabled {
+  background: rgba(75, 85, 99, 0.5);
+  color: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.nav-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* Page indicator dots */
+.page-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.page-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all 0.4s ease;
+}
+
+.page-dot.active {
+  width: 32px;
+  background: #fff;
+}
+
+
+/* ============================================
+   AUDIO POPUP
+   ============================================ */
+.audio-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.audio-popup-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.audio-popup {
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 40px 48px;
+  text-align: center;
+  transform: scale(0.8) translateY(20px);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+.audio-popup-overlay.visible .audio-popup {
+  transform: scale(1) translateY(0);
+}
+
+.audio-popup-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: pulse-icon 2s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.audio-popup-title {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
+.audio-popup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(225, 29, 72, 0.4);
+}
+
+.audio-popup-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 30px rgba(225, 29, 72, 0.6);
+}
+
+.audio-popup-btn:active {
+  transform: scale(0.95);
+}
+
+/* Floating music toggle (persistent, small) */
+.music-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1500;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-toggle.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.music-toggle:hover {
+  transform: scale(1.1);
+  background: rgba(225, 29, 72, 0.5);
+  border-color: rgba(225, 29, 72, 0.6);
+}
+
+.music-toggle.playing {
+  animation: music-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+}
+
+
+/* ============================================
+   PAGE 1: FLOWERS
+   ============================================ */
+#page-1 {
+  background-color: #000;
+}
+
+#page-1 .flowers-wrapper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+#page-1 .flowers-wrapper .flowers {
+  position: relative;
+  transform: scale(0.9);
+}
+
+/* ============================================
+   PAGES 2-6: UCAPAN (Gradient Greeting Pages)
+   ============================================ */
+.ucapan-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, #881337, #991b1b, #881337);
+  overflow: hidden;
+}
+
+/* Animated gradient bg */
+.ucapan-bg {
+  position: absolute;
+  inset: 0;
+  animation: ucapan-gradient 8s ease-in-out infinite alternate;
+}
+
+@keyframes ucapan-gradient {
+  0%   { background: linear-gradient(to bottom right, #881337, #991b1b, #881337); }
+  50%  { background: linear-gradient(to bottom right, #991b1b, #7f1d1d, #881337); }
+  100% { background: linear-gradient(to bottom right, #881337, #991b1b, #7f1d1d); }
+}
+
+/* Floating hearts */
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  color: rgba(251, 207, 232, 0.15);
+  animation: float-heart linear infinite;
+}
+
+@keyframes float-heart {
+  0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-20vh) translateX(var(--drift)); opacity: 0; }
+}
+
+/* Notebook spiral */
+.notebook-spiral {
+  position: absolute;
+  left: 32px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 48px 0;
+  z-index: 10;
+}
+
+.spiral-ring {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid rgba(209, 213, 219, 0.8);
+  animation: spiral-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes spiral-in {
+  from { transform: scale(0) rotate(0deg); }
+  to   { transform: scale(1) rotate(360deg); }
+}
+
+/* Card container */
+.ucapan-content {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ucapan-card-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px 20px;
+}
+
+.ucapan-card {
+  position: relative;
+  max-width: 768px;
+  width: 100%;
+  background: linear-gradient(to bottom right, #fffbeb, #fff7ed);
+  border-radius: 8px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  overflow: hidden;
+  animation: card-enter 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes card-enter {
+  from { transform: scale(0.9) rotate(-2deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Decorative border */
+.ucapan-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 8px solid rgba(255,255,255,0.4);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Lace pattern overlay */
+.ucapan-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  background-image: radial-gradient(circle, #000 20%, transparent 20%);
+  background-size: 20px 20px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.ucapan-card-inner {
+  position: relative;
+  padding: 64px 48px;
+  min-height: 300px;
+}
+
+@media (min-width: 768px) {
+  .ucapan-card-inner {
+    padding: 96px 80px;
+  }
+}
+
+/* Card clip path for pages 2-6 (not page 2) */
+.ucapan-card.clipped {
+  clip-path: polygon(2% 0%, 98% 0%, 100% 3%, 100% 97%, 98% 100%, 2% 100%, 0% 97%, 0% 3%);
+}
+
+/* Title */
+.ucapan-title {
+  font-family: 'Playfair Display', cursive, serif;
+  font-size: 2rem;
+  color: #111827;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeInLeft 0.6s 0.5s ease forwards;
+}
+
+@media (min-width: 768px) {
+  .ucapan-title { font-size: 3rem; }
+  .ucapan-title.large { font-size: 4.5rem; }
+}
+
+.ucapan-title.right {
+  text-align: right;
+  padding-right: 32px;
+  color: #be123c;
+}
+
+/* Subtitle */
+.ucapan-subtitle {
+  color: #374151;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  white-space: pre-line;
+  opacity: 0;
+  animation: fadeInLeft 0.6s 0.7s ease forwards;
+}
+
+@media (min-width: 768px) {
+  .ucapan-subtitle { font-size: 1rem; }
+}
+
+.ucapan-subtitle.right {
+  text-align: right;
+  margin-left: auto;
+  max-width: 420px;
+  padding-right: 32px;
+}
+
+/* Message */
+.ucapan-message {
+  color: #1f2937;
+  font-size: 1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  opacity: 0;
+  animation: fadeInUp 0.6s 0.6s ease forwards;
+}
+
+@media (min-width: 768px) {
+  .ucapan-message { font-size: 1.125rem; }
+}
+
+.ucapan-message.centered {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Decorations (emoji) */
+.ucapan-deco {
+  position: absolute;
+  font-size: 3.5rem;
+  opacity: 0;
+  animation: decoAppear 0.8s 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@media (min-width: 768px) {
+  .ucapan-deco { font-size: 5rem; }
+  .ucapan-deco.large { font-size: 4.5rem; }
+}
+
+.ucapan-deco.bottom-right {
+  bottom: 32px; right: 32px;
+}
+
+.ucapan-deco.bottom-left {
+  bottom: 32px; left: 48px;
+}
+
+.ucapan-deco.top-left {
+  top: 32px; left: 32px;
+}
+
+.ucapan-deco.top-right {
+  top: 128px; right: 64px;
+}
+
+@keyframes decoAppear {
+  from { opacity: 0; transform: scale(0) rotate(-180deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Polaroid photo (page 6) */
+.polaroid {
+  position: absolute;
+  top: 64px;
+  left: 32px;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  transform: rotate(-8deg);
+  width: 220px;
+  opacity: 0;
+  animation: polaroidIn 0.6s 0.8s ease forwards;
+}
+
+@media (min-width: 768px) {
+  .polaroid { left: 48px; }
+}
+
+@keyframes polaroidIn {
+  from { opacity: 0; transform: rotate(-10deg) translateY(30px); }
+  to   { opacity: 1; transform: rotate(-8deg) translateY(0); }
+}
+
+.polaroid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.polaroid-caption {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Party hat SVG */
+.party-hat-wrapper {
+  position: absolute;
+  top: 0;
+  left: 80px;
+  opacity: 0;
+  animation: partyHatIn 0.8s 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform: rotate(-15deg);
+}
+
+@media (min-width: 768px) {
+  .party-hat-wrapper { left: 96px; }
+}
+
+@keyframes partyHatIn {
+  from { opacity: 0; transform: scale(0) rotate(-180deg); }
+  to   { opacity: 1; transform: scale(1) rotate(-15deg); }
+}
+
+/* Birthday page specific styles */
+.birthday-card {
+  min-height: 400px;
+}
+
+.birthday-title {
+  font-size: 1.8rem;
+}
+
+.deco-cake {
+  animation-delay: 1.2s;
+}
+
+.deco-camera {
+  bottom: 64px;
+  animation-delay: 1.3s;
+}
+
+.deco-balloon {
+  top: 8px;
+  right: 8px;
+  font-size: 2.5rem;
+  animation-delay: 1.4s;
+}
+
+
+/* ============================================
+   PAGE 7: LOVE10
+   ============================================ */
+#page-7 {
+  position: relative;
+  background: #000;
+}
+
+#page-7 canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.love-text-overlay {
+  position: absolute;
+  bottom: 120px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.love-text {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  opacity: 0;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  letter-spacing: 0.5px;
+}
+
+@media (min-width: 768px) {
+  .love-text { font-size: 1.1rem; }
+}
+
+.love-text.typing {
+  opacity: 1;
+  border-right: 2px solid rgba(255,255,255,0.8);
+  animation: blink-caret 0.75s step-end infinite;
+  display: inline-block;
+  white-space: pre-line;
+  overflow: hidden;
+}
+
+.love-text.typing-done {
+  opacity: 1;
+  border-right: none;
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: rgba(255,255,255,0.8); }
+}
+
+
+/* ============================================
+   NIGHT SKY (Flowers Background)
+   ============================================ */
+#page-1 .night {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  filter: blur(0.1vmin);
+  background-image:
+    radial-gradient(ellipse at top, transparent 0%, #000),
+    radial-gradient(ellipse at bottom, #000, rgba(255, 145, 145, 0.2)),
+    repeating-linear-gradient(220deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(189deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(148deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    linear-gradient(90deg, rgb(255, 50, 50), rgb(240,240,240));
+}
+
+
+/* ============================================
+   RESPONSIVE — Tablets (max 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-container {
+    padding: 0 16px 32px;
+  }
+
+  .nav-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  /* Notebook spiral — smaller */
+  .notebook-spiral {
+    left: 12px;
+  }
+
+  .spiral-ring {
+    width: 18px;
+    height: 18px;
+    border-width: 3px;
+  }
+
+  /* Card padding */
+  .ucapan-card-inner {
+    padding: 48px 32px;
+    min-height: 250px;
+  }
+
+  .ucapan-card-wrapper {
+    padding: 60px 12px 16px;
+  }
+
+  /* Decorations */
+  .ucapan-deco {
+    font-size: 2.8rem;
+  }
+
+  .ucapan-deco.bottom-right {
+    bottom: 20px; right: 20px;
+  }
+
+  .ucapan-deco.bottom-left {
+    bottom: 20px; left: 24px;
+  }
+
+  .ucapan-deco.top-left {
+    top: 20px; left: 20px;
+  }
+
+  /* Title */
+  .ucapan-title {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+
+  .ucapan-title.right {
+    padding-right: 16px;
+  }
+
+  /* Subtitle */
+  .ucapan-subtitle {
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+  }
+
+  .ucapan-subtitle.right {
+    max-width: 280px;
+    padding-right: 16px;
+  }
+
+  /* Message */
+  .ucapan-message {
+    font-size: 0.9rem;
+  }
+
+  .ucapan-message.centered {
+    max-width: 400px;
+  }
+
+  /* Polaroid */
+  .polaroid {
+    width: 160px;
+    top: 40px;
+    left: 16px;
+    padding: 10px;
+  }
+
+  .polaroid img {
+    height: 120px;
+    margin-bottom: 10px;
+  }
+
+  .polaroid-caption {
+    font-size: 10px;
+  }
+
+  /* Party hat */
+  .party-hat-wrapper {
+    left: 48px;
+    transform: rotate(-15deg) scale(0.7);
+  }
+
+  /* Love text */
+  .love-text-overlay {
+    bottom: 90px;
+  }
+
+  .love-text {
+    font-size: 0.85rem;
+  }
+
+  /* Audio popup */
+  .audio-popup {
+    padding: 28px 32px;
+    margin: 0 20px;
+  }
+
+  .audio-popup-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .audio-popup-title {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .audio-popup-btn {
+    padding: 12px 28px;
+    font-size: 14px;
+  }
+
+  /* Flowers scale for tablets */
+  #page-1 .flowers-wrapper .flowers {
+    transform: scale(0.75);
+  }
+
+  /* Birthday card */
+  .birthday-card {
+    min-height: 320px;
+  }
+
+  .birthday-title {
+    font-size: 1.5rem;
+  }
+
+  .deco-camera {
+    bottom: 40px;
+  }
+
+  .deco-balloon {
+    top: 6px;
+    right: 6px;
+    font-size: 2rem;
+  }
+}
+
+
+/* ============================================
+   RESPONSIVE — Small phones (max 480px)
+   ============================================ */
+@media (max-width: 480px) {
+  /* Navigation */
+  .nav-container {
+    padding: 0 10px 20px;
+  }
+
+  .nav-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .nav-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .page-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .page-dot.active {
+    width: 22px;
+  }
+
+  /* Hide spirals on very small screens */
+  .notebook-spiral {
+    display: none;
+  }
+
+  /* Card */
+  .ucapan-card-wrapper {
+    padding: 50px 8px 12px;
+  }
+
+  .ucapan-card-inner {
+    padding: 32px 20px;
+    min-height: 220px;
+  }
+
+  .ucapan-card::before {
+    border-width: 4px;
+  }
+
+  /* Decorations — much smaller */
+  .ucapan-deco {
+    font-size: 2rem;
+  }
+
+  .ucapan-deco.bottom-right {
+    bottom: 12px; right: 12px;
+  }
+
+  .ucapan-deco.bottom-left {
+    bottom: 12px; left: 16px;
+  }
+
+  .ucapan-deco.top-left {
+    top: 12px; left: 12px;
+  }
+
+  .ucapan-deco.top-right {
+    top: 80px; right: 8px;
+  }
+
+  /* Title */
+  .ucapan-title {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+
+  /* Subtitle */
+  .ucapan-subtitle {
+    font-size: 0.72rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .ucapan-subtitle.right {
+    max-width: 200px;
+    padding-right: 8px;
+  }
+
+  /* Message */
+  .ucapan-message {
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .ucapan-message.centered {
+    max-width: 300px;
+  }
+
+  /* Polaroid — very small on phones */
+  .polaroid {
+    width: 110px;
+    top: 20px;
+    left: 8px;
+    padding: 6px;
+  }
+
+  .polaroid img {
+    height: 80px;
+    margin-bottom: 6px;
+  }
+
+  .polaroid-caption {
+    font-size: 8px;
+  }
+
+  /* Party hat — small */
+  .party-hat-wrapper {
+    left: 24px;
+    top: -10px;
+    transform: rotate(-15deg) scale(0.5);
+  }
+
+  /* Love text */
+  .love-text-overlay {
+    bottom: 70px;
+  }
+
+  .love-text {
+    font-size: 0.7rem;
+  }
+
+  /* Audio popup */
+  .audio-popup {
+    padding: 24px 20px;
+    margin: 0 16px;
+    border-radius: 16px;
+  }
+
+  .audio-popup-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .audio-popup-title {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .audio-popup-btn {
+    padding: 10px 22px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  /* Music toggle */
+  .music-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    top: 16px;
+    right: 16px;
+  }
+
+  /* Flowers scale for phones */
+  #page-1 .flowers-wrapper .flowers {
+    transform: scale(0.55);
+  }
+
+  /* Birthday card */
+  .birthday-card {
+    min-height: 240px;
+  }
+
+  .birthday-title {
+    font-size: 1.2rem;
+  }
+
+  .deco-camera {
+    bottom: 20px;
+    font-size: 1.8rem;
+  }
+
+  .deco-balloon {
+    top: 4px;
+    right: 4px;
+    font-size: 1.5rem;
+  }
+
+  .deco-cake {
+    font-size: 1.8rem;
+  }
+}
+
