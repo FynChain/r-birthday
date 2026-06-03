@@ -318,7 +318,7 @@
     var textEl = document.getElementById('loveText');
     if (!textEl) return;
 
-    var fullText = 'even without a relationship\nbetween us, you\'re still the one\ni choose';
+    var fullText = 'even without a relationship\nbetween us...';
     textEl.textContent = '';
     textEl.style.whiteSpace = 'pre-line';
     textEl.className = 'love-text typing';
